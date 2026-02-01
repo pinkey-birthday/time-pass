@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bestie Challenge 😄</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #c9f0ff);
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px 40px;
+    border-radius: 22px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  .emoji {
+    font-size: 48px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin: 10px 0;
+  }
+
+  p {
+    color: #555;
+    font-size: 15px;
+    margin-bottom: 35px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    place-items: center;
+  }
+
+  button {
+    padding: 14px 26px;
+    font-size: 16px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  .yes {
+    background: linear-gradient(135deg, #4CAF50, #43e97b);
+    color: white;
+    box-shadow: 0 8px 20px rgba(76,175,80,0.4);
+    position: relative;
+    z-index: 2;
+  }
+
+  .no {
+  position: absolute;
+  grid-column: 2;
+  justify-self: center;
+  align-self: center;
+  background: linear-gradient(135deg, #ff6b6b, #ff8787);
+  color: white;
+  box-shadow: 0 8px 20px rgba(255,107,107,0.4);
+  transition: left 0.35s ease-out, top 0.35s ease-out, transform 0.15s;
+}
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall 3s linear forwards;
+    z-index: 999;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 20px; }
+    p { font-size: 14px; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="emoji">😄</div>
+  <h1>Can you say NO to your best friend?</h1>
+  <p>Warning: No button thoda zyada smart hai 😈</p>
+
+  <div class="buttons">
+    <button class="yes" id="yesBtn">Yes 😂</button>
+    <button class="no" id="noBtn">No 🙄</button>
+  </div>
+</div>
+
+<audio id="funSound">
+  <source src="https://www.myinstants.com/media/sounds/vine-boom.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const card = document.querySelector(".card");
+  const yesBtn = document.getElementById("yesBtn");
+  const sound = document.getElementById("funSound");
+
+  function moveButton() {
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+
+    const maxX = cardRect.width - btnRect.width - 20;
+    const maxY = cardRect.height - btnRect.height - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // panic effect 😈
+    noBtn.style.transform = "scale(1.1)";
+    setTimeout(() => {
+      noBtn.style.transform = "scale(1)";
+    }, 150);
+  }
+
+  // Desktop
+  noBtn.addEventListener("mouseover", moveButton);
+
+  // Mobile
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveButton();
+  });
+
+  yesBtn.addEventListener("click", () => {
+    sound.play();
+    launchConfetti();
+    setTimeout(() => {
+      alert("Besties forever 🤝😂");
+    }, 300);
+  });
+
+  function launchConfetti() {
+    for (let i = 0; i < 80; i++) {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor =
+        `hsl(${Math.random() * 360},100%,60%)`;
+      confetti.style.animationDuration =
+        Math.random() * 2 + 2 + "s";
+
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
